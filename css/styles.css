@@ -1,0 +1,434 @@
+:root {
+    --bg-canvas: #fcfbf9;
+    --candle-sage: #b3c7c2;
+    --candle-stripe: #98b2ac;
+    --flame-outer: #f26d5b;
+    --flame-inner: #ffd15c;
+    --frosting-cream: #fae6cc;
+    --cake-pink-light: #ecc0c3;
+    --cake-pink-dark: #dfa5aa;
+    --berry-red: #e56b6f;
+    --leaf-green: #8ab17d;
+    --stand-color: #e6dfd5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.fullscreen-stage {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-canvas);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #3a3a3a;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* ================= PUNTOS LUMINOSOS MULTICOLOR ================= */
+.lights-garland-svg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: auto;
+    max-height: 220px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.dot-yellow { fill: #ffd15c; }
+.dot-coral  { fill: #f48c7f; }
+.dot-mint   { fill: #8fd3c7; }
+.dot-pink   { fill: #f2a7c3; }
+
+.light-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dotLightPulse 2.2s infinite alternate ease-in-out;
+}
+
+.p-1 { animation-delay: 0s; }
+.p-2 { animation-delay: 0.75s; }
+.p-3 { animation-delay: 1.5s; }
+
+@keyframes dotLightPulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.72;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(1.18);
+        opacity: 1;
+    }
+}
+
+/* ================= ESTRELLAS DE FONDO ================= */
+.background-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bg-star {
+    position: absolute;
+    color: #dfd6ca;
+    line-height: 1;
+    user-select: none;
+    animation: bgStarTwinkle 3.5s infinite ease-in-out;
+}
+
+@keyframes bgStarTwinkle {
+    0%, 100% {
+        transform: scale(0.75) rotate(0deg);
+        opacity: 0.25;
+    }
+    50% {
+        transform: scale(1.25) rotate(22deg);
+        opacity: 0.9;
+    }
+}
+
+.st-1  { top: 22vh; left: 7vw;   font-size: 1.4rem; animation-delay: 0.2s; }
+.st-2  { top: 27vh; left: 19vw;  font-size: 0.95rem; animation-delay: 1.1s; }
+.st-3  { top: 20vh; left: 32vw;  font-size: 1.7rem; animation-delay: 2.0s; }
+.st-4  { top: 34vh; left: 42vw;  font-size: 1.1rem; animation-delay: 0.7s; }
+.st-5  { top: 21vh; left: 56vw;  font-size: 1.5rem; animation-delay: 1.6s; }
+.st-6  { top: 31vh; left: 68vw;  font-size: 1.0rem; animation-delay: 2.5s; }
+.st-7  { top: 23vh; left: 81vw;  font-size: 1.8rem; animation-delay: 0.4s; }
+.st-8  { top: 36vh; left: 91vw;  font-size: 1.2rem; animation-delay: 1.8s; }
+.st-9  { top: 44vh; left: 12vw;  font-size: 1.25rem; animation-delay: 2.3s; }
+.st-10 { top: 46vh; left: 28vw;  font-size: 0.9rem; animation-delay: 1.3s; }
+.st-11 { top: 43vh; left: 75vw;  font-size: 1.35rem; animation-delay: 0.9s; }
+.st-12 { top: 48vh; left: 87vw;  font-size: 1.05rem; animation-delay: 2.7s; }
+
+/* Mensaje de felicitación */
+.celebration-banner {
+    position: fixed;
+    top: 24vh;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+    transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    color: #c96b73;
+}
+
+.celebration-banner.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Escena del pastel */
+.cake-scene {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 3;
+}
+
+/* Contenedor de velas */
+.candles-container {
+    width: min(68vw, 720px);
+    margin-bottom: -2px;
+    z-index: 5;
+}
+
+.candle-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.candle-wrapper:hover {
+    transform: scale(1.06);
+}
+
+.candle-body {
+    width: clamp(22px, 2.4vw, 34px);
+    height: clamp(88px, 13vh, 135px);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--candle-sage),
+        var(--candle-sage) 10px,
+        var(--candle-stripe) 10px,
+        var(--candle-stripe) 18px
+    );
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset -4px 0 6px rgba(0, 0, 0, 0.06);
+}
+
+.candle-holder {
+    width: clamp(32px, 3.4vw, 46px);
+    height: 8px;
+    background-color: var(--frosting-cream);
+    border-radius: 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.wick {
+    width: 3px;
+    height: 8px;
+    background-color: #4a4a4a;
+}
+
+/* Llama */
+.flame {
+    width: clamp(22px, 2.4vw, 32px);
+    height: clamp(34px, 4.5vh, 48px);
+    background-color: var(--flame-outer);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 6px;
+    box-shadow: 0 0 22px rgba(242, 109, 91, 0.7);
+    transform-origin: bottom center;
+    animation: flickerFlame 0.9s infinite alternate ease-in-out;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.flame-inner {
+    width: 50%;
+    height: 54%;
+    background-color: var(--flame-inner);
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+}
+
+.flame.wind-shake {
+    animation: windBlow 0.14s infinite alternate;
+}
+
+.flame.extinguished {
+    opacity: 0;
+    transform: scale(0.1) translateY(14px);
+    pointer-events: none;
+}
+
+@keyframes flickerFlame {
+    0% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.05, 0.96) rotate(2deg); }
+    100% { transform: scale(0.97, 1.04) rotate(-1deg); }
+}
+
+@keyframes windBlow {
+    0% { transform: skewX(-32deg) scaleY(0.72); }
+    100% { transform: skewX(-20deg) scaleY(0.84); }
+}
+
+/* Humo */
+.smoke {
+    position: absolute;
+    top: -12px;
+    width: 12px;
+    height: 12px;
+    background: rgba(160, 160, 160, 0.6);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.smoke.rising {
+    animation: riseSmoke 1.5s ease-out forwards;
+}
+
+@keyframes riseSmoke {
+    0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+    50% { opacity: 0.5; transform: translateY(-35px) translateX(10px) scale(1.8); }
+    100% { opacity: 0; transform: translateY(-75px) translateX(-8px) scale(2.8); }
+}
+
+/* ================= PASTEL DETALLADO ================= */
+.cake-body {
+    width: 92vw;
+    max-width: 1280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    transform-origin: bottom center;
+}
+
+.cake-body.celebrate-bounce {
+    animation: cakeBounce 0.85s ease;
+}
+
+@keyframes cakeBounce {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.02, 0.96); }
+    70% { transform: scale(0.99, 1.02); }
+}
+
+.cake-toppings {
+    width: 86%;
+    height: 0;
+    position: relative;
+    z-index: 4;
+}
+
+.strawberry {
+    position: absolute;
+    bottom: -4px;
+    width: clamp(22px, 2.5vw, 34px);
+    height: clamp(24px, 2.7vw, 36px);
+    background-color: var(--berry-red);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.strawberry::before {
+    content: '· · ·';
+    position: absolute;
+    top: 35%;
+    left: 22%;
+    font-size: 10px;
+    line-height: 0.6;
+    color: #ffe5b4;
+    letter-spacing: 1px;
+}
+
+.strawberry span {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 8px;
+    background-color: var(--leaf-green);
+    border-radius: 50%;
+}
+
+.s-1 { left: 8%; transform: rotate(-12deg); }
+.s-2 { left: 36%; transform: rotate(8deg); }
+.s-3 { right: 36%; transform: rotate(-10deg); }
+.s-4 { right: 8%; transform: rotate(14deg); }
+
+.cake-layer-top {
+    width: 100%;
+    height: clamp(120px, 19vh, 200px);
+    background-color: var(--cake-pink-light);
+    border-radius: 14px 14px 0 0;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%);
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.04);
+}
+
+.cake-frosting-top {
+    width: 100%;
+    height: clamp(24px, 3.8vh, 38px);
+    background-color: var(--frosting-cream);
+    position: relative;
+}
+
+.sprinkles-overlay {
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, #f26d5b 2.5px, transparent 3px),
+        radial-gradient(circle, #8ab17d 2.5px, transparent 3px),
+        radial-gradient(circle, #ffd15c 2.5px, transparent 3px),
+        radial-gradient(circle, #98b2ac 2.5px, transparent 3px);
+    background-size: 90px 28px;
+    background-position: 10px 6px, 35px 16px, 60px 8px, 78px 18px;
+    opacity: 0.85;
+}
+
+.frosting-drips {
+    width: 100%;
+    height: clamp(28px, 4.5vh, 48px);
+    display: block;
+    margin-top: -1px;
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.04));
+}
+
+.cream-pearls {
+    position: absolute;
+    bottom: 26%;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    transform: rotate(-3.2deg);
+    background-image: radial-gradient(circle, #fff6ea 5px, transparent 6px);
+    background-size: 26px 14px;
+    opacity: 0.8;
+}
+
+.cake-diagonal-filling {
+    width: 100%;
+    height: clamp(14px, 2.2vh, 22px);
+    background: linear-gradient(180deg, #fff8ee 0%, var(--frosting-cream) 100%);
+    margin-top: -3.2vh;
+    z-index: 2;
+    clip-path: polygon(0 65%, 100% 0, 100% 35%, 0 100%);
+}
+
+.cake-layer-bottom {
+    width: 100%;
+    height: clamp(90px, 15vh, 155px);
+    background-color: var(--cake-pink-dark);
+    margin-top: -2.2vh;
+    position: relative;
+    clip-path: polygon(0 24%, 100% 0, 100% 100%, 0 100%);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+}
+
+.bottom-frosting-trim {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background-image: radial-gradient(circle at 12px 10px, var(--frosting-cream) 11px, transparent 12px);
+    background-size: 24px 12px;
+}
+
+.cake-stand {
+    width: 104%;
+    height: clamp(14px, 2.2vh, 22px);
+    background: linear-gradient(180deg, #efe9e0 0%, var(--stand-color) 100%);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Confeti a pantalla completa */
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    top: -15px;
+    opacity: 0.92;
+    animation: fallConfetti linear forwards;
+}
+
+@keyframes fallConfetti {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+    }
+}
